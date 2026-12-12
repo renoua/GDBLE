@@ -163,7 +163,11 @@ impl BleDevice {
     /// Disconnect from the device.
     /// Aborts the notification dispatcher, clears subscriptions, then calls
     /// the BLE disconnect and emits `Disconnected` via the event channel.
-    #[func]
+    ///
+    /// Exposed to GDScript as `disconnect_device`: `disconnect` is a member of
+    /// `Object` and Godot 4.8 rejects GDExtension classes that shadow
+    /// superclass members.
+    #[func(rename = disconnect_device)]
     fn disconnect(&mut self) {
         let address = self.address.to_string();
         ble_debug!("Initiating disconnect for device: {}", address);
@@ -195,7 +199,10 @@ impl BleDevice {
     }
 
     /// Check if the device is currently connected
-    #[func]
+    ///
+    /// Exposed to GDScript as `is_device_connected`: `is_connected` is a member
+    /// of `Object` (signal connection test) and may not be shadowed in Godot 4.8.
+    #[func(rename = is_device_connected)]
     pub fn is_connected(&self) -> bool {
         *lock_or_recover!(self.is_connected)
     }
